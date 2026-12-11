@@ -1,17 +1,18 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chính sách quyền riêng tư / Privacy Policy</title>
+<title>Privacy Policy – Study-notebook</title>
+<meta name="description" content="Privacy Policy for Study-notebook, an offline Android app for students. Chính sách quyền riêng tư của ứng dụng Study-notebook.">
 <style>
   :root {
     --bg: #ffffff;
     --text: #1f2933;
     --muted: #5b6672;
     --line: #d9dee3;
-    --link: #1a56b0;
-    --mark: #fff3bf;
+    --accent: #1a56b0;
+    --panel: #f4f6f9;
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -19,133 +20,228 @@
       --text: #e6e9ec;
       --muted: #a3acb5;
       --line: #2e353c;
-      --link: #7fb2ff;
-      --mark: #4a4120;
+      --accent: #7fb2ff;
+      --panel: #1d2329;
     }
   }
   * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
   body {
     margin: 0;
     background: var(--bg);
     color: var(--text);
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     line-height: 1.65;
   }
-  main { max-width: 42rem; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
-  h1 { font-size: 1.7rem; line-height: 1.25; margin: 1rem 0 0.25rem; }
+  main { max-width: 44rem; margin: 0 auto; padding: 2rem 1rem 4rem; }
+  header h1 { font-size: 1.8rem; line-height: 1.25; margin: 0 0 0.35rem; }
+  header p { margin: 0; color: var(--muted); }
+
+  .tabs {
+    display: flex;
+    gap: 0.25rem;
+    margin: 1.5rem 0 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .tabs button {
+    appearance: none;
+    background: none;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -1px;
+    padding: 0.6rem 1rem;
+    font: inherit;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .tabs button[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); }
+  .tabs button:hover { color: var(--text); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .panel { padding-top: 0.5rem; }
+  .panel[hidden] { display: none; }
+  .panel + .panel { margin-top: 3rem; }
+
+  .summary {
+    background: var(--panel);
+    border-left: 4px solid var(--accent);
+    padding: 0.9rem 1.1rem;
+    margin: 1.5rem 0 0;
+    border-radius: 0 6px 6px 0;
+  }
+  .summary p { margin: 0.25rem 0; }
   h2 { font-size: 1.15rem; margin: 2rem 0 0.4rem; }
-  p, li { margin: 0.4rem 0; }
+  p, li { margin: 0.45rem 0; }
   ul { padding-left: 1.3rem; }
-  a { color: var(--link); }
-  mark { background: var(--mark); color: inherit; padding: 0 0.2em; border-radius: 3px; }
-  .meta { color: var(--muted); margin: 0; }
-  .langs { margin: 1rem 0 0; padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
-  .langs a { margin-right: 1rem; }
-  section { padding-top: 1.5rem; }
-  section + section { margin-top: 3rem; border-top: 1px solid var(--line); }
-  :focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+  a { color: var(--accent); }
+  .updated { color: var(--muted); font-size: 0.95rem; }
 </style>
 </head>
 <body>
 <main>
 
-<p class="langs"><a href="#vi">Tiếng Việt</a><a href="#en">English</a></p>
+<header>
+  <h1>Privacy Policy – Study-notebook</h1>
+  <p>Chính sách quyền riêng tư – Study-notebook</p>
+</header>
 
-<!-- ===================== TIẾNG VIỆT ===================== -->
-<section id="vi" lang="vi">
-  <h1>Chính sách quyền riêng tư của <mark>Study-nootbook</mark></h1>
+<div class="tabs" role="tablist" aria-label="Language / Ngôn ngữ">
+  <button type="button" role="tab" id="tab-en" aria-controls="en" aria-selected="true">English</button>
+  <button type="button" role="tab" id="tab-vi" aria-controls="vi" aria-selected="false" tabindex="-1">Tiếng Việt</button>
+</div>
 
-  <h2>1. Giới thiệu</h2>
-  <p><mark>Study-nootbook</mark> là ứng dụng hỗ trợ học sinh ghi chép bài học, quản lý điểm số, thời khóa biểu và công việc. Ứng dụng do <mark>tee.Q vee</mark> phát hành. Chúng tôi tôn trọng quyền riêng tư của bạn, và chính sách này giải thích dữ liệu nào được lưu và cách chúng được xử lý.</p>
+<!-- ============================ ENGLISH ============================ -->
+<div class="panel" id="en" role="tabpanel" aria-labelledby="tab-en" lang="en">
+  <p class="updated">Effective date: 11 December 2026</p>
 
-  <h2>2. Dữ liệu lưu trong ứng dụng</h2>
-  <p>Ứng dụng lưu các thông tin sau <strong>ngay trên thiết bị của bạn</strong>:</p>
-  <ul>
-    <li><strong>Hồ sơ:</strong> họ và tên, tên trường (không bắt buộc), khối lớp (từ lớp 6 đến lớp 12).</li>
-    <li><strong>Dữ liệu học tập:</strong> môn học, cột điểm, điểm số, bài học, cấu hình tiết học, danh sách công việc.</li>
-    <li><strong>Cài đặt</strong> của ứng dụng.</li>
-  </ul>
-
-  <h2>3. Chúng tôi không thu thập hay chia sẻ dữ liệu của bạn</h2>
-  <ul>
-    <li>Ứng dụng <strong>hoạt động hoàn toàn ngoại tuyến</strong> và không yêu cầu quyền truy cập Internet.</li>
-    <li>Không có máy chủ của nhà phát triển, không có tài khoản người dùng.</li>
-    <li>Không có quảng cáo, không có công cụ phân tích hay báo cáo lỗi của bên thứ ba.</li>
-    <li>Chúng tôi không thu thập, không bán và không chia sẻ dữ liệu của bạn cho bất kỳ ai.</li>
-  </ul>
-
-  <h2>4. Sao lưu của hệ điều hành Android</h2>
-  <p>Ứng dụng cho phép Android sao lưu dữ liệu (cơ sở dữ liệu và cài đặt). Nếu bạn bật sao lưu của Google trên thiết bị, hệ thống Android có thể lưu bản sao lưu vào tài khoản Google của chính bạn và khôi phục khi bạn đổi máy. Bản sao lưu này do Google quản lý theo chính sách của Google. Nhà phát triển <strong>không thể truy cập</strong> bản sao lưu đó. Bạn có thể tắt sao lưu trong phần Cài đặt của thiết bị.</p>
-
-  <h2>5. Xuất và nhập dữ liệu thủ công</h2>
-  <p>Ứng dụng cho phép bạn xuất bảng điểm (CSV) hoặc sao lưu/khôi phục dữ liệu (JSON). Tệp chỉ được tạo khi bạn chủ động thực hiện, và bạn tự chọn nơi lưu. Ứng dụng không tự động gửi các tệp này đi bất kỳ đâu.</p>
-
-  <h2>6. Quyền truy cập</h2>
-  <ul>
-    <li><strong>Thông báo và báo thức chính xác:</strong> dùng để nhắc đúng giờ lịch học và hạn công việc do chính bạn đặt. Quyền này không dùng cho mục đích nào khác.</li>
-  </ul>
-
-  <h2>7. Quyền của bạn và việc xóa dữ liệu</h2>
-  <p>Toàn bộ dữ liệu nằm trên thiết bị của bạn nên bạn toàn quyền kiểm soát. Bạn có thể sửa hoặc xóa dữ liệu ngay trong ứng dụng. Để xóa toàn bộ, hãy xóa dữ liệu ứng dụng (Cài đặt hệ thống → Ứng dụng → Xóa dữ liệu) hoặc gỡ cài đặt ứng dụng.</p>
-
-  <h2>8. Độ tuổi sử dụng</h2>
-  <p>Ứng dụng dành cho người dùng từ <strong>13 tuổi trở lên</strong>. Chúng tôi không cố ý thu thập thông tin của trẻ em dưới 13 tuổi.</p>
-
-  <h2>9. Thay đổi chính sách</h2>
-  <p>Chính sách này có thể được cập nhật. Phiên bản mới sẽ được đăng tại trang này cùng ngày hiệu lực mới.</p>
-
-  <h2>10. Liên hệ</h2>
-  <p>Mọi thắc mắc về quyền riêng tư, vui lòng gửi email tới: <mark>[EMAIL CỦA BẠN]</mark></p>
-</section>
-
-<!-- ===================== ENGLISH ===================== -->
-<section id="en" lang="en">
-  <h1>Privacy Policy for <mark>[APP NAME]</mark></h1>
-  <p class="meta">Effective date: <mark>[DD/MM/YYYY]</mark></p>
+  <div class="summary">
+    <p><strong>In short:</strong> Study-notebook works entirely offline. Your data stays on your device. The app has no user accounts, no ads, no analytics, and no Internet permission. We do not collect, sell, or share your personal data.</p>
+  </div>
 
   <h2>1. Introduction</h2>
-  <p><mark>[APP NAME]</mark> is an app that helps students keep lesson notes and manage grades, timetables and tasks. It is published by <mark>[DEVELOPER NAME]</mark>. We respect your privacy, and this policy explains what data is stored and how it is handled.</p>
+  <p>Study-notebook (the “App”) is an Android application that helps students keep lesson notes and manage subjects, grades, timetables, and tasks. The App is published by tee.Q vee (the “Developer”, “we”, “us”). This Privacy Policy explains what information the App stores, how it is used, and the choices you have.</p>
 
-  <h2>2. Data stored in the app</h2>
-  <p>The app stores the following information <strong>on your device</strong>:</p>
+  <h2>2. Information stored in the App</h2>
+  <p>The App stores the following information locally, in the App’s private storage on your device:</p>
   <ul>
-    <li><strong>Profile:</strong> full name, school name (optional), grade level (grades 6 to 12).</li>
-    <li><strong>Study data:</strong> subjects, grade columns, scores, lessons, period settings, and tasks.</li>
-    <li>The app's <strong>settings</strong>.</li>
+    <li><strong>Profile information:</strong> your full name, your school name (optional), and your grade level (grades 6 to 12).</li>
+    <li><strong>Study data:</strong> subjects, grade columns, scores, lessons, period (class-hour) settings, and tasks.</li>
+    <li><strong>App settings and preferences.</strong></li>
   </ul>
+  <p>You provide this information yourself. It is used only to run the features of the App on your device.</p>
 
   <h2>3. We do not collect or share your data</h2>
   <ul>
-    <li>The app works <strong>entirely offline</strong> and does not request Internet permission.</li>
-    <li>There is no developer server and no user account.</li>
-    <li>There are no ads and no third-party analytics or crash-reporting tools.</li>
-    <li>We do not collect, sell, or share your data with anyone.</li>
+    <li>The App does not request the Internet permission and cannot send data over the network.</li>
+    <li>There is no developer server, no user account, and no sign-in.</li>
+    <li>The App contains no advertising and no third-party analytics, tracking, or crash-reporting software.</li>
+    <li>We do not collect, sell, rent, or share your information with any third party.</li>
   </ul>
 
-  <h2>4. Android system backup</h2>
-  <p>The app allows Android to back up its data (database and settings). If you turn on Google backup on your device, the Android system may store a backup in your own Google account and restore it when you change devices. This backup is managed by Google under Google's policies. The developer <strong>cannot access</strong> it. You can turn backup off in your device settings.</p>
-
-  <h2>5. Manual export and import</h2>
-  <p>The app lets you export your grade table (CSV) or back up and restore your data (JSON). Files are created only when you choose to do so, and you decide where to save them. The app never sends these files anywhere automatically.</p>
-
-  <h2>6. Permissions</h2>
+  <h2>4. Permissions</h2>
   <ul>
-    <li><strong>Notifications and exact alarms:</strong> used to remind you on time about the study schedule and task deadlines that you set yourself. They are not used for any other purpose.</li>
+    <li><strong>Notifications and exact alarms:</strong> used to remind you at the right time about class schedules and task deadlines that you set yourself. These permissions are not used for any other purpose.</li>
   </ul>
 
-  <h2>7. Your rights and data deletion</h2>
-  <p>All data stays on your device, so you stay in full control. You can edit or delete data inside the app. To remove everything, clear the app's data (System Settings → Apps → Clear data) or uninstall the app.</p>
+  <h2>5. Android system backup</h2>
+  <p>The App allows the Android operating system to back up its data (database and settings). If you have turned on Google backup on your device, Android may save an encrypted-in-transit backup to your own Google account and restore it when you set up a new device. That backup is created and managed by Google and your device, under Google’s own terms and privacy policy. The Developer cannot access, view, or download it. You can turn this feature off in your device’s system settings.</p>
 
-  <h2>8. Age requirement</h2>
-  <p>The app is intended for users <strong>aged 13 and over</strong>. We do not knowingly collect information from children under 13.</p>
+  <h2>6. Manual export and import</h2>
+  <p>The App lets you export your grade table (CSV) and back up or restore your data (JSON). These files are created only when you choose to do so, and you decide where to save them using the Android system file picker. The App never sends these files anywhere on its own. If you choose to share an exported file with someone, that is your decision, and this Policy does not cover how they handle it.</p>
 
-  <h2>9. Changes to this policy</h2>
-  <p>This policy may be updated. The new version will be posted on this page with a new effective date.</p>
+  <h2>7. Data retention and deletion</h2>
+  <p>Your data is kept on your device until you delete it. You can edit or delete entries inside the App at any time. To remove all App data, go to your device’s <em>Settings → Apps → Study-notebook → Storage → Clear data</em>, or uninstall the App. Because we hold no copy of your data, we cannot recover it for you; please export a backup before deleting it if you want to keep it.</p>
 
-  <h2>10. Contact</h2>
-  <p>For any privacy questions, please email: <mark>[YOUR EMAIL]</mark></p>
-</section>
+  <h2>8. Security</h2>
+  <p>Your data is stored in the App’s private storage, which is protected by the Android security model and is not accessible to other apps under normal conditions. Because the App does not connect to the Internet, your data is not transmitted by the App. We recommend using a screen lock on your device and keeping your exported backup files in a safe place.</p>
+
+  <h2>9. Children and age requirement</h2>
+  <p>The App is intended for users aged 13 and over, matching the school grades (6 to 12) it supports. We do not knowingly collect personal information from children under 13. Because the App does not transmit data to us, we hold no personal information about any user.</p>
+
+  <h2>10. Your rights</h2>
+  <p>Because all of your data stays on your device, you have direct control over it: you can view, correct, export, and delete it at any time, as described above. If you have questions about your privacy, you may contact us at the address below.</p>
+
+  <h2>11. Changes to this Policy</h2>
+  <p>We may update this Policy from time to time, for example if the App adds new features. The latest version will always be available on this page, with the effective date updated. If a change affects how data is handled, we will update the App’s Google Play listing accordingly.</p>
+
+  <h2>12. Contact us</h2>
+  <p>Developer: tee.Q vee<br>
+  Email: <a href="mailto:YOUR_EMAIL@example.com">YOUR_EMAIL@example.com</a></p>
+</div>
+
+<!-- ============================ TIẾNG VIỆT ============================ -->
+<div class="panel" id="vi" role="tabpanel" aria-labelledby="tab-vi" lang="vi">
+  <p class="updated">Có hiệu lực từ: 11 tháng 12 năm 2026</p>
+
+  <div class="summary">
+    <p><strong>Tóm tắt:</strong> Study-notebook hoạt động hoàn toàn ngoại tuyến. Dữ liệu của bạn chỉ nằm trên thiết bị của bạn. Ứng dụng không có tài khoản người dùng, không quảng cáo, không công cụ phân tích và không có quyền truy cập Internet. Chúng tôi không thu thập, không bán và không chia sẻ dữ liệu cá nhân của bạn.</p>
+  </div>
+
+  <h2>1. Giới thiệu</h2>
+  <p>Study-notebook (“Ứng dụng”) là ứng dụng Android hỗ trợ học sinh ghi chép bài học và quản lý môn học, điểm số, thời khóa biểu và công việc. Ứng dụng được phát hành bởi tee.Q vee (“Nhà phát triển”, “chúng tôi”). Chính sách quyền riêng tư này giải thích Ứng dụng lưu những thông tin nào, được sử dụng ra sao và bạn có những lựa chọn gì.</p>
+
+  <h2>2. Thông tin lưu trong Ứng dụng</h2>
+  <p>Ứng dụng lưu các thông tin sau ngay trên thiết bị của bạn, trong vùng lưu trữ riêng của Ứng dụng:</p>
+  <ul>
+    <li><strong>Thông tin hồ sơ:</strong> họ và tên, tên trường (không bắt buộc) và khối lớp (từ lớp 6 đến lớp 12).</li>
+    <li><strong>Dữ liệu học tập:</strong> môn học, cột điểm, điểm số, bài học, cấu hình tiết học và danh sách công việc.</li>
+    <li><strong>Cài đặt và tùy chọn</strong> của Ứng dụng.</li>
+  </ul>
+  <p>Các thông tin này do chính bạn nhập và chỉ được dùng để vận hành các tính năng của Ứng dụng trên thiết bị của bạn.</p>
+
+  <h2>3. Chúng tôi không thu thập hay chia sẻ dữ liệu của bạn</h2>
+  <ul>
+    <li>Ứng dụng không yêu cầu quyền truy cập Internet và không thể gửi dữ liệu qua mạng.</li>
+    <li>Không có máy chủ của nhà phát triển, không có tài khoản người dùng và không có đăng nhập.</li>
+    <li>Ứng dụng không có quảng cáo và không chứa phần mềm phân tích, theo dõi hay báo cáo lỗi của bên thứ ba.</li>
+    <li>Chúng tôi không thu thập, không bán, không cho thuê và không chia sẻ thông tin của bạn cho bất kỳ bên thứ ba nào.</li>
+  </ul>
+
+  <h2>4. Quyền truy cập</h2>
+  <ul>
+    <li><strong>Thông báo và báo thức chính xác:</strong> dùng để nhắc đúng giờ lịch học và hạn công việc do chính bạn đặt. Các quyền này không được dùng cho mục đích nào khác.</li>
+  </ul>
+
+  <h2>5. Sao lưu của hệ điều hành Android</h2>
+  <p>Ứng dụng cho phép hệ điều hành Android sao lưu dữ liệu (cơ sở dữ liệu và cài đặt). Nếu bạn đã bật sao lưu của Google trên thiết bị, Android có thể lưu bản sao lưu vào tài khoản Google của chính bạn và khôi phục khi bạn thiết lập thiết bị mới. Bản sao lưu này do Google và thiết bị của bạn tạo ra và quản lý theo điều khoản và chính sách quyền riêng tư của Google. Nhà phát triển không thể truy cập, xem hay tải về bản sao lưu đó. Bạn có thể tắt tính năng này trong phần Cài đặt hệ thống của thiết bị.</p>
+
+  <h2>6. Xuất và nhập dữ liệu thủ công</h2>
+  <p>Ứng dụng cho phép bạn xuất bảng điểm (CSV) và sao lưu hoặc khôi phục dữ liệu (JSON). Các tệp này chỉ được tạo khi bạn chủ động thực hiện và bạn tự chọn nơi lưu thông qua trình chọn tệp của hệ thống Android. Ứng dụng không bao giờ tự động gửi các tệp này đi. Nếu bạn chủ động chia sẻ tệp đã xuất cho người khác, đó là quyết định của bạn và Chính sách này không áp dụng cho cách họ xử lý tệp.</p>
+
+  <h2>7. Lưu giữ và xóa dữ liệu</h2>
+  <p>Dữ liệu được giữ trên thiết bị của bạn cho đến khi bạn xóa. Bạn có thể sửa hoặc xóa các mục ngay trong Ứng dụng bất cứ lúc nào. Để xóa toàn bộ dữ liệu của Ứng dụng, hãy vào <em>Cài đặt → Ứng dụng → Study-notebook → Bộ nhớ → Xóa dữ liệu</em>, hoặc gỡ cài đặt Ứng dụng. Vì chúng tôi không giữ bản sao nào dữ liệu của bạn nên không thể khôi phục giúp bạn; hãy xuất bản sao lưu trước khi xóa nếu bạn muốn giữ lại.</p>
+
+  <h2>8. Bảo mật</h2>
+  <p>Dữ liệu của bạn được lưu trong vùng lưu trữ riêng của Ứng dụng, được bảo vệ bởi cơ chế bảo mật của Android và trong điều kiện bình thường các ứng dụng khác không thể truy cập. Vì Ứng dụng không kết nối Internet nên dữ liệu không bị Ứng dụng truyền đi. Chúng tôi khuyến nghị bạn đặt khóa màn hình cho thiết bị và cất giữ các tệp sao lưu đã xuất ở nơi an toàn.</p>
+
+  <h2>9. Trẻ em và độ tuổi sử dụng</h2>
+  <p>Ứng dụng dành cho người dùng từ 13 tuổi trở lên, phù hợp với các khối lớp (từ lớp 6 đến lớp 12) mà Ứng dụng hỗ trợ. Chúng tôi không cố ý thu thập thông tin cá nhân của trẻ em dưới 13 tuổi. Vì Ứng dụng không truyền dữ liệu về cho chúng tôi nên chúng tôi không nắm giữ thông tin cá nhân của bất kỳ người dùng nào.</p>
+
+  <h2>10. Quyền của bạn</h2>
+  <p>Vì toàn bộ dữ liệu nằm trên thiết bị của bạn, bạn có quyền kiểm soát trực tiếp: xem, chỉnh sửa, xuất và xóa dữ liệu bất cứ lúc nào theo hướng dẫn ở trên. Nếu có thắc mắc về quyền riêng tư, bạn có thể liên hệ với chúng tôi theo địa chỉ bên dưới.</p>
+
+  <h2>11. Thay đổi chính sách</h2>
+  <p>Chúng tôi có thể cập nhật Chính sách này theo thời gian, ví dụ khi Ứng dụng bổ sung tính năng mới. Phiên bản mới nhất luôn được đăng tại trang này, kèm ngày hiệu lực được cập nhật. Nếu thay đổi ảnh hưởng đến cách xử lý dữ liệu, chúng tôi sẽ cập nhật phần khai báo tương ứng trên trang Google Play của Ứng dụng.</p>
+
+  <h2>12. Liên hệ</h2>
+  <p>Nhà phát triển: tee.Q vee<br>
+  Email: <a href="mailto:YOUR_EMAIL@example.com">YOUR_EMAIL@example.com</a></p>
+</div>
 
 </main>
+
+<script>
+(function () {
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  var panels = { en: document.getElementById('en'), vi: document.getElementById('vi') };
+
+  function show(lang, updateHash) {
+    tabs.forEach(function (t) {
+      var on = t.id === 'tab-' + lang;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+    });
+    Object.keys(panels).forEach(function (k) { panels[k].hidden = (k !== lang); });
+    document.documentElement.lang = lang;
+    if (updateHash) {
+      try { history.replaceState(null, '', '#' + lang); } catch (e) {}
+    }
+  }
+
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () { show(t.id.replace('tab-', ''), true); });
+    t.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      var next = tabs[(tabs.indexOf(t) + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length];
+      show(next.id.replace('tab-', ''), true);
+      next.focus();
+    });
+  });
+
+  // English is the default; #vi opens the Vietnamese tab directly.
+  show(location.hash === '#vi' ? 'vi' : 'en', false);
+})();
+</script>
 </body>
 </html>
